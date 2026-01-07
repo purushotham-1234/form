@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Form</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+}
+
+.form-box {
+  width: 400px;
+  margin: 50px auto;
+  padding: 25px;
+  border-radius: 10px;
+  border: 1px solid #ccc; /* simple border for form */
+}
+
+.form-box h2 {
+  text-align: center;
+  font-style: italic;
+  margin-bottom: 20px;
+}
+
+input {
+  width: 100%;
+  height: 35px;
+  padding: 5px;
+  margin-bottom: 5px;
+  border-radius: 5px;
+  border: 1px solid #000;
+}
+
+.msg {
+
+  font-size: 14px;
+  margin-bottom: 15px;
+}
+</style>
+</head>
+<body>
+
+<div class="form-box">
+<h2>Form</h2>
+
+<label>User Name</label>
+<input type="text" id="name" onkeyup="validateName()">
+<div id="nameMsg" class="msg">Name must have at least 3 alphabets only, no numbers or special characters</div>
+
+<label>Email</label>
+<input type="text" id="email" onkeyup="validateEmail()">
+<div id="emailMsg" class="msg">Email format: username@domain.extension</div>
+
+<label>Password</label>
+<input type="password" id="password" onkeyup="validatePassword()">
+<div id="passMsg" class="msg">Password must be 8 characters, include upper, lower, number & special character</div>
+
+<label>Phone Number</label>
+<input type="text" id="phone" onkeyup="validatePhone()">
+<div id="phoneMsg" class="msg">Phone number must be exactly 10 digits</div>
+
+<label>Date of Birth (dd-mm-yyyy)</label>
+<input type="text" id="dob">
+<div id="dobMsg" class="msg">Enter date in dd-mm-yyyy format</div>
+
+</div>
+
+<script>
+function validateName(){
+  let n = document.getElementById("name").value;
+  let r = /^[A-Za-z]{3,}$/;
+  document.getElementById("nameMsg").style.display = r.test(n) ? "none" : "block";
+}
+
+function validateEmail(){
+  let e = document.getElementById("email").value;
+  let r = /^[a-zA-Z0-9._]+@[a-zA-Z]+\.[a-zA-Z]{2,}$/;
+  document.getElementById("emailMsg").style.display = r.test(e) ? "none" : "block";
+}
+
+function validatePassword(){
+  let p = document.getElementById("password").value;
+  let r = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&]).{8,}$/;
+  document.getElementById("passMsg").style.display = r.test(p) ? "none" : "block";
+}
+
+function validatePhone(){
+  let ph = document.getElementById("phone").value;
+  let r = /^\d{10}$/;
+  document.getElementById("phoneMsg").style.display = r.test(ph) ? "none" : "block";
+}
+</script>
+
+</body>
+</html>
